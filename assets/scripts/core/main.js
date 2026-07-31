@@ -48,14 +48,15 @@ const settingsData = (() => {
 })();
 const settingsFpsLimit = parseInt(settingsData.fpsLimit, 10);
 const fpsLimit = !isNaN(settingsFpsLimit) ? settingsFpsLimit : storedFpsLimit;
+const fpsUncapped = isNaN(fpsLimit) || fpsLimit <= 0;
 const phaserConfig = {
   type: Phaser.AUTO,
   width: screenWidth,
   height: screenHeight,
   resolution: 1,
   fps: {
-    target: isNaN(fpsLimit) ? 60 : fpsLimit,
-    forceSetTimeOut: !isNaN(fpsLimit),
+    target: fpsUncapped ? 60 : fpsLimit,
+    forceSetTimeOut: !fpsUncapped,
     smoothStep: true
   },
   backgroundColor: "#000000",

@@ -1701,14 +1701,16 @@ class LevelEditor {
     if (frameName && frameName.indexOf("sawblade") >= 0 && mainSprite) {
         mainSprite.setTint(0x000000);
 
-        const sawMirror = addPreviewSprite(frameName, 0, 0, objectDef, 0.001, {
-            tint: 0x000000,
-            rotationOffset: Math.PI
-        });
+        if (frameName.indexOf("sawblade_01") >= 0) {
+            const sawMirror = addPreviewSprite(frameName, 0, 0, objectDef, 0.001, {
+                tint: 0x000000,
+                rotationOffset: Math.PI
+            });
 
-        if (sawMirror) {
-            sawMirror.x = mainSprite.x;
-            sawMirror.y = mainSprite.y;
+            if (sawMirror) {
+                sawMirror.x = mainSprite.x;
+                sawMirror.y = mainSprite.y;
+            }
         }
     }
 
@@ -1769,7 +1771,7 @@ class LevelEditor {
             if (frameName && frameName.indexOf("sawblade") >= 0 && childSprite) {
                 childSprite.setTint(0x000000);
 
-                const childMirror = addPreviewSprite(
+                const childMirror = frameName.indexOf("sawblade_01") >= 0 ? addPreviewSprite(
                     childDef.frame,
                     childDx,
                     childDy,
@@ -1779,7 +1781,7 @@ class LevelEditor {
                         tint: 0x000000,
                         rotationOffset: Math.PI
                     }
-                );
+                ) : null;
 
                 if (childMirror) {
                     childMirror.x = childSprite.x;

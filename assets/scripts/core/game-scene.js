@@ -542,26 +542,22 @@ class GameScene extends Phaser.Scene {
     this._player.setCubeVisible(false);
     this._player.setShipVisible(false);
     this._player.setBallVisible(false);
-    this._logo = this.add.image(0, 100, "GJ_WebSheet", "GJ_logo_001.png").setScrollFactor(0).setDepth(30).setScale(1.2);
-    this._robLogo = this.add.image(110, 595, "GJ_WebSheet", "RobTopLogoBig_001.png").setScrollFactor(0).setDepth(30).setScale(0.525).setInteractive();
-    this._makeBouncyButton(this._robLogo, 0.525, () => {
-      window.open("https://geometrydash.com", "_blank");
-    }, () => this._menuActive);
+    this._logo = this.add.image(0, 100, "modDashersLogo").setScrollFactor(0).setDepth(30).setScale(1.2);
     const _socialIconDefs = [
       {frame:  "",                       url: "",                                                     angle: 0,                row: 0, col: 0 },
       {frame:  "",                       url: "",                                                     angle: 0,                row: 0, col: 1 },
       {frame:  "",                       url: "",                                                     angle: 0,                row: 0, col: 2 },
       {frame:  "",                       url: "",                                                     angle: 0,                row: 0, col: 3 },
 
-      { frame: "gj_twIcon_001.png",      url: "https://x.com/rohanis0000gd",                          angle: 0, flipX: false, row: 1, col: 0 },
-      { frame: "gj_ytIcon_001.png",      url: "https://www.youtube.com/@rohanis0000gd",               angle: 0,                row: 1, col: 1 },
-      { frame: "gj_tiktokIcon_001.png",  url: "https://www.tiktok.com/@rohanis00000",                 angle: 0, flipX: false, row: 1, col: 2 },
-      { frame: "gj_githubIcon_001.png",  url: "https://github.com/web-dashers/web-dashers.github.io", angle: 0,                row: 1, col: 3 },
+      {frame:  "",                       url: "",                                                     angle: 0,                row: 1, col: 0 },
+      {frame:  "",                       url: "",                                                     angle: 0,                row: 1, col: 1 },
+      {frame:  "",                       url: "",                                                     angle: 0,                row: 1, col: 2 },
+      {frame:  "",                       url: "",                                                     angle: 0,                row: 1, col: 3 },
 
       {frame:  "",                       url: "",                                                     angle: 0,                row: 2, col: 0 },
       {frame:  "",                       url: "",                                                     angle: 0,                row: 2, col: 1 },
       {frame:  "",                       url: "",                                                     angle: 0,                row: 2, col: 2 },
-      { frame: "gj_discordIcon_001.png", url: "https://discord.gg/TfEzAVWPSJ",                        angle: 0,               row: 2, col: 3 },
+      {frame:  "",                       url: "",                                                     angle: 0,               row: 2, col: 3 },
 
 
       //{ frame: "gj_instaIcon_001.png",   url: "https://www.instagram.com/",                           angle: -90, flipX: true, row: 1, col: 3 },
@@ -592,47 +588,11 @@ class GameScene extends Phaser.Scene {
     return icon;
   });
 
-    this._copyrightText = this.add.text(0, 625, "© 2026 RobTop Games · geometrydash.com", {
-      fontSize: "14px",
-      color: "#ffffff",
-      fontFamily: "Arial"
-    }).setOrigin(1, 1).setScrollFactor(0).setDepth(30).setAlpha(0.3);
-    this._tryMeImg = this.add.image(0, 150, "GJ_MenuBeta").setScrollFactor(0).setDepth(30).setScale(0.75);
+    this._creditText = this.add.bitmapText(screenWidth - 15, screenHeight - 15, "goldFont", "Optimized and modded by athyx", 20)
+      .setOrigin(1, 1)
+      .setScrollFactor(0)
+      .setDepth(30);
     this._downloadBtns = [];
-    const _0x4fc67f = [{
-      key: "downloadSteam_001",
-      url: "https://github.com/web-dashers/web-dashers.github.io"
-    },
-    {
-      key: "downloadApple_001",
-      url: "https://discord.gg/TfEzAVWPSJ"
-    }];
-    for (let _0xfeaf5c = 0; _0xfeaf5c < _0x4fc67f.length; _0xfeaf5c++) {
-      const _0x1ce2a6 = _0x4fc67f[_0xfeaf5c];
-      const _0x6bf69f = 1 / 1.5;
-      const _0x1d293f = this.add.image(0, 0, "GJ_WebSheet", _0x1ce2a6.key + ".png").setScrollFactor(0).setDepth(30).setScale(_0x6bf69f).setInteractive();
-      this._makeBouncyButton(_0x1d293f, _0x6bf69f, () => window.open(_0x1ce2a6.url, "_blank"), () => this._menuActive);
-      this._downloadBtns.push(_0x1d293f);
-    }
-    const _0x28fa5b = this.scale.isFullscreen;
-this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFullscreenOff_001.png" : "toggleFullscreenOn_001.png").setScrollFactor(0).setDepth(30).setScale(0.64).setAlpha(0.8).setTint(Phaser.Display.Color.GetColor(255, 255, 255)).setInteractive();
-    this._expandHitArea(this._menuFsBtn, 1.5);
-    this._makeBouncyButton(this._menuFsBtn, 0.64, () => {
-      const _0x26b7c = !this.scale.isFullscreen;
-      this._menuFsBtn.setTexture("GJ_WebSheet", _0x26b7c ? "toggleFullscreenOff_001.png" : "toggleFullscreenOn_001.png");
-      this._expandHitArea(this._menuFsBtn, 1.5);
-      this._toggleFullscreen();
-    }, () => this._menuActive);
-    this._menuInfoBtn = this.add.image(screenWidth + 20, 33, "GJ_GameSheet03", "communityCreditsBtn_001.png").setScrollFactor(0).setDepth(30).setScale(0.64).setTint(Phaser.Display.Color.GetColor(255, 255, 255)).setInteractive();
-    this._expandHitArea(this._menuInfoBtn, 1.5);
-    this._makeBouncyButton(this._menuInfoBtn, 0.64, () => {
-      this._buildInfoPopup();
-    }, () => this._menuActive && !this._infoPopup);
-this._menuUpdateLogBtn = this.add.image(screenWidth - 30 - 50, 33, "GJ_WebSheet", "GJ_infoIcon_001.png").setScrollFactor(0).setDepth(30).setScale(0.64).setTint(Phaser.Display.Color.GetColor(255, 255, 255)).setInteractive();
-    this._expandHitArea(this._menuUpdateLogBtn, 1.5);
-    this._makeBouncyButton(this._menuUpdateLogBtn, 0.64, () => {
-      this._buildUpdateLogPopup();
-    }, () => this._menuActive && !this._updateLogPopup);
     this._menuSettingsBtn = this.add.image(centerX + 92, screenHeight - 90, "GJ_GameSheet03", "GJ_optionsBtn_001.png").setScrollFactor(0).setDepth(30).setInteractive();
     this._expandHitArea(this._menuSettingsBtn, 1);
     this._makeBouncyButton(this._menuSettingsBtn, 1, () => {
@@ -3615,10 +3575,6 @@ this._menuUpdateLogBtn = this.add.image(screenWidth - 30 - 50, 33, "GJ_WebSheet"
         this._closeIconSelector();
         return;
       }
-      if (this._updateLogPopup) {
-        this._closeUpdateLogPopup();
-        return;
-      }
       if (this._levelViewOverlay) {
         this._closeLevelView();
         return;
@@ -3831,10 +3787,6 @@ this._menuUpdateLogBtn = this.add.image(screenWidth - 30 - 50, 33, "GJ_WebSheet"
       this._audio.startMenuMusic();
     } else if (this._audio.isplaying() && !shouldPlayMenuMusic) {
       this._audio.stopMusic();
-    }
-    if (!window.updateLogShown) {
-      this._buildUpdateLogPopup();
-      window.updateLogShown = true;
     }
     if (window.levelID) {
         this._openSearchMenu();
@@ -5934,138 +5886,6 @@ _buildSettingsPopup() {
       this._howToPlayPopup = null;
     }
   }
-  _buildUpdateLogPopup() {
-    if (this._updateLogPopup || window.levelID) {
-      return;
-    }
-    const xPos = screenWidth / 2;
-    const popupHeight = 320;
-    const popupWidth = 336;
-    this._updateLogPopup = this.add.container(0, 0).setScrollFactor(0).setDepth(1000);
-    const background = this.add.rectangle(xPos, popupHeight, screenWidth, screenHeight, 0, 100 / 255);
-    background.setInteractive();
-    this._updateLogPopup.add(background);
-    
-    const bounceContainer = this.add.container(xPos, popupHeight).setScale(0);
-    this._updateLogPopup.add(bounceContainer);
-    const cornerRadius = this.textures.get("GJ_square02").source[0].width * 0.325;
-    const popupBg = this._drawScale9(0, 0, 480, popupWidth, "GJ_square02", cornerRadius, 16777215, 1);
-    bounceContainer.add(popupBg);
-    const closeBtn = this.add.image(-240 + 20, -148, "GJ_WebSheet", "GJ_closeBtn_001.png").setScale(0.8).setInteractive();
-    bounceContainer.add(closeBtn);
-    this._expandHitArea(closeBtn, 2);
-    this._makeBouncyButton(closeBtn, 0.8, () => this._closeUpdateLogPopup());
-    const title = this.add.bitmapText(0, -124, "bigFont", "BETA (EXPECT BUGS)", 30).setOrigin(0.5, 0.5).setTint(0xff6666);
-    bounceContainer.add(title);
-    const scrollAreaW = 420;
-    const scrollAreaH = 230;
-    const scrollAreaX = 0;
-    const scrollAreaY = 20;
-    const scrollFrameBg = this.add.graphics();
-    scrollFrameBg.fillStyle(0x000000, 0.18);
-    scrollFrameBg.fillRoundedRect(scrollAreaX - scrollAreaW / 2, scrollAreaY - scrollAreaH / 2, scrollAreaW, scrollAreaH, 8);
-    bounceContainer.add(scrollFrameBg);
-    const contentContainer = this.add.container(0, scrollAreaY - scrollAreaH / 2 + 8);
-    bounceContainer.add(contentContainer);
-    /* colors for reference
-      0xff6666
-      0xff9944
-      0xaaddff - fun messages from me :)
-      0xFF008E - pink dev entries
-    */
-    const updateEntries = [
-      { text: "Update Log", scale: 0.85, font: "goldFont" },
-      { text: "slopes (very buggy)", scale: 0.7, color: 0xff9944 },
-      { text: "THEY WILL BE FIXED", scale: 0.7, },
-      { text: "OVER TIME", scale: 0.7, },
-      { text: "slopes work in imported", scale: 0.7, },
-      { text: "levels now (thanks lasokadadyy)", scale: 0.7, },
-      { text: "fixed SOME objects", scale: 0.7 },
-      { text: "-pinkdih", scale: 0.7, color: 0xFF008E },
-    ]; 
-    let yPos = 0;
-    const lineItems = [];
-    updateEntries.forEach(entry => {
-      const txt = this.add.bitmapText(0, yPos, entry.font || "bigFont", entry.text, 32)
-        .setOrigin(0.5, 0)
-        .setScale(entry.scale || 0.65);
-      if (entry.color != null) txt.setTint(entry.color);
-      contentContainer.add(txt);
-      lineItems.push(txt);
-      yPos += Math.round(32 * (entry.scale || 0.65)) + 10;
-    });
-    const totalContentH = yPos;
-    const maxScrollDown = Math.max(0, totalContentH - scrollAreaH + 16);
-    const maskGraphics = this.add.graphics();
-    const maskShape = this.add.graphics();
-    maskShape.fillStyle(0xffffff, 1);
-    const updateMask = () => {
-      if (!bounceContainer || !bounceContainer.active) return;
-      const wx = xPos + bounceContainer.x - xPos;
-      const s = bounceContainer.scaleX;
-      const bwx = xPos;
-      const bwy = popupHeight;
-      maskShape.clear();
-      maskShape.fillStyle(0xffffff, 1);
-      maskShape.fillRect(
-        bwx + (scrollAreaX - scrollAreaW / 2) * s,
-        bwy + (scrollAreaY - scrollAreaH / 2) * s,
-        scrollAreaW * s,
-        scrollAreaH * s
-      );
-    };
-    const geomMask = maskShape.createGeometryMask();
-    contentContainer.setMask(geomMask);
-    const maskUpdateEvent = this.events.on('postupdate', updateMask);
-    let scrollY = 0;
-    const baseContentY = scrollAreaY - scrollAreaH / 2 + 8;
-    const applyScroll = () => {
-      contentContainer.y = baseContentY - scrollY;
-    };
-    applyScroll();
-    const scrollZone = this.add.zone(scrollAreaX, scrollAreaY, scrollAreaW, scrollAreaH).setInteractive();
-    bounceContainer.add(scrollZone);
-    scrollZone.on('wheel', (_p, _dx, deltaY) => {
-      scrollY = Phaser.Math.Clamp(scrollY + deltaY * 0.6, 0, maxScrollDown);
-      applyScroll();
-    });
-
-    let dragStartY = 0;
-    let dragStartScroll = 0;
-    scrollZone.on('pointerdown', (pointer) => {
-      dragStartY = pointer.y;
-      dragStartScroll = scrollY;
-    });
-    scrollZone.on('pointermove', (pointer) => {
-      if (pointer.isDown) {
-        const dy = dragStartY - pointer.y;
-        scrollY = Phaser.Math.Clamp(dragStartScroll + dy, 0, maxScrollDown);
-        applyScroll();
-      }
-    });
-    this._updateLogPopupCleanup = () => {
-      this.events.off('postupdate', updateMask);
-      maskShape.destroy();
-      geomMask.destroy();
-    };
-    this.tweens.add({
-      targets: bounceContainer,
-      scale: { from: 0, to: 1 },
-      duration: 660,
-      ease: "Elastic.Out",
-      easeParams: [1, 0.6]
-    });
-  }
-  _closeUpdateLogPopup() {
-    if (this._updateLogPopup) {
-      if (this._updateLogPopupCleanup) {
-        this._updateLogPopupCleanup();
-        this._updateLogPopupCleanup = null;
-      }
-      this._updateLogPopup.destroy();
-      this._updateLogPopup = null;
-    }
-  }
   _buildNewgroundsPopup() {
     if (this._newgroundsPopup || window.levelID) return;
     const xPos = screenWidth / 2;
@@ -6470,9 +6290,6 @@ _buildSettingsPopup() {
       this._menuGlitter.destroy();
       this._menuGlitter = null;
     }
-    if (this._menuUpdateLogBtn) {
-      this._menuUpdateLogBtn.setVisible(false);
-    }
     if (this._menuNewgroundsBtn) {
       this._menuNewgroundsBtn.setVisible(false);
     }
@@ -6516,20 +6333,7 @@ _buildSettingsPopup() {
       this._robLogo.destroy();
       this._robLogo = null;
     });
-    _dismiss(this._copyrightText, { y: 680, duration: 300, ease: "Quad.In" }, () => {
-      this._copyrightText.destroy();
-      this._copyrightText = null;
-    });
-    _dismiss(this._menuFsBtn, { y: this._menuFsBtn ? -this._menuFsBtn.height : 0, duration: 300, ease: "Quad.In" }, () => {
-      this._menuFsBtn.destroy();
-      this._menuFsBtn = null;
-    });
-    _dismiss(this._menuInfoBtn, { y: this._menuInfoBtn ? -this._menuInfoBtn.height : 0, duration: 300, ease: "Quad.In" }, () => {
-      this._menuInfoBtn.destroy();
-      this._menuInfoBtn = null;
-    });
     this._closeInfoPopup();
-    this._closeUpdateLogPopup();
     _dismiss(this._tryMeImg, { y: this._tryMeImg ? -this._tryMeImg.height : 0, duration: 300, ease: "Quad.In" }, () => {
       this._tryMeImg.destroy();
       this._tryMeImg = null;
@@ -6549,6 +6353,10 @@ _buildSettingsPopup() {
     _dismiss(this._logo, { y: this._logo ? -this._logo.height : 0, duration: 300, ease: "Quad.In" }, () => {
       this._logo.destroy();
       this._logo = null;
+    });
+    _dismiss(this._creditText, { y: screenHeight + 40, duration: 300, ease: "Quad.In" }, () => {
+      this._creditText.destroy();
+      this._creditText = null;
     });
 
     if (window.isEditor) {
@@ -6813,6 +6621,10 @@ _buildSettingsPopup() {
     }
     if (this._copyrightText) {
       this._copyrightText.x = screenWidth - 20;
+    }
+    if (this._creditText) {
+      this._creditText.x = screenWidth - 15;
+      this._creditText.y = screenHeight - 15;
     }
     if (this._tryMeImg) {
       this._tryMeImg.x = _0x1e5db8 + 260;
@@ -8772,21 +8584,6 @@ _applyMirrorEffect() {
     const _0x8e2b = ["\x5f\x6d\x61\x63\x72\x6f\x42\x6f\x74", "\x70\x6c\x61\x79\x69\x6e\x67"];let _0x3bc14 = 0xffffff; try {if (this[_0x8e2b[0]] && this[_0x8e2b[0]][_0x8e2b[1]]) {_0x3bc14 = (_0x3bc14 & 0xffff00) | 0xfa;}} catch (_0xe31) {}const _0x17fa2b = this.add.bitmapText(containerX + _0x45540f, _0x241209, "bigFont", _0x165c06, 40).setOrigin(0.5, 0.5).setScale(0.8).setCenterAlign();if (_0x3bc14 !== 0xffffff) _0x17fa2b.setTint(_0x3bc14);
     this._endLayerInternal.add(_0x17fa2b);
     this._endLayerInternal.add(this.add.image(containerX - _0x45540f, 352.5, "GJ_WebSheet", "getIt_001.png").setScale(1 / 1.5));
-    const _0x34b1bd = [{
-      key: "downloadApple_001",
-      url: "https://discord.gg/TfEzAVWPSJ"
-    }, {
-      key: "downloadSteam_001",
-      url: "https://github.com/web-dashers/web-dashers.github.io"
-    }];
-    for (let _0x10f8cc = 0; _0x10f8cc < _0x34b1bd.length; _0x10f8cc++) {
-      const _0xd7310b = _0x34b1bd[_0x10f8cc];
-      const _0x1e3f82 = (_0x10f8cc - 1) * _0x45540f;
-      const _0x55a82e = 1 / 1.5;
-      const _0x4c7fb8 = this.add.image(containerX + _0x1e3f82, 437.5, "GJ_WebSheet", _0xd7310b.key + ".png").setScale(_0x55a82e).setInteractive();
-      this._endLayerInternal.add(_0x4c7fb8);
-      this._makeBouncyButton(_0x4c7fb8, _0x55a82e, () => window.open(_0xd7310b.url, "_blank"));
-    }
     _0x2de55e.width;
     this._endStarX = containerX + _0x45540f;
     this._endStarY = _0x241209 - 77.5;

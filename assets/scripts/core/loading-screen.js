@@ -196,6 +196,7 @@ class BootScene extends Phaser.Scene {
     this.load.image("game_bg_01", "assets/game-bg/game_bg_01_001-hd.webp");
     this.load.image("sliderBar", "assets/sprites/sliderBar.webp");
     this.load.image("GJ_MenuBeta", "assets/sprites/GJ_MenuBeta.webp");
+    this.load.image("modDashersLogo", "assets/sprites/logo_mod_dashers.png");
     this.load.atlas("GJ_WebSheet", "assets/sheets/GJ_WebSheet.webp", "assets/sheets/GJ_WebSheet.json");
     this.load.atlas("GJ_LaunchSheet", "assets/sheets/GJ_LaunchSheet.webp", "assets/sheets/GJ_LaunchSheet.json");
     this.load.image("goldFont", "assets/fonts/goldFont.webp");
@@ -216,7 +217,7 @@ class BootScene extends Phaser.Scene {
       const msg = LOADING_MESSAGES[Math.floor(Math.random() * LOADING_MESSAGES.length)];
       this.add.bitmapText(cx, cy + 187, "goldFont", msg, 30).setOrigin(0.5);
       const robtopLogo = this.add.image(cx, cy - 120, "GJ_LaunchSheet", "RobTopLogoBig_001.png").setOrigin(0.5).setScale(0.8);
-      const gjLogo = this.add.image(cx, cy, "GJ_WebSheet", "gj_logo.png").setOrigin(0.5);
+      const gjLogo = this.add.image(cx, cy, "modDashersLogo").setOrigin(0.5);
       this.children.bringToTop(robtopLogo);
       this.children.bringToTop(gjLogo);
       if (window.gameCache) {

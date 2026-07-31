@@ -2049,6 +2049,7 @@ window.LevelObject = class LevelObject {
   };
 
   if (frameName) {
+    const _isEditorOnlyFrame = !window.isEditor && (frameName.startsWith("d_") || /^[a-zA-Z].*block/i.test(frameName));
     const spriteWorldX = worldX;
     const baseY = b(worldY);
     const isPortalFront =
@@ -2131,6 +2132,10 @@ window.LevelObject = class LevelObject {
     const sprite = addImageToScene(scene, spriteWorldX, baseY, frameName);
 
     if (sprite) {
+      if (_isEditorOnlyFrame) {
+        sprite.setVisible(false);
+        sprite.setActive(false);
+      }
       this._applyVisualProps(scene, sprite, frameName, levelObj, objectDef);
       if (portalBackSprite) {
         portalBackSprite.x = sprite.x;
@@ -2188,19 +2193,21 @@ window.LevelObject = class LevelObject {
         sprite._isSaw = true;
         this._sawSprites.push(sprite);
 
-        const sawMirror = addImageToScene(scene, spriteWorldX, baseY, frameName);
-        if (sawMirror) {
-          this._applyVisualProps(scene, sawMirror, frameName, levelObj, objectDef);
-          sawMirror.setTint(0x000000);
-          sawMirror.rotation = sprite.rotation + Math.PI;
-          sawMirror._isSaw = true;
-          sawMirror._eeWorldX = worldX;
-          sawMirror._eeBaseY = baseY;
-          this._addToSection(sawMirror);
-          this._addVisualSprite(sawMirror);
-          this._sawSprites.push(sawMirror);
-          registerToGroups(sawMirror, worldX, baseY);
-          registerObjectSprite(sawMirror);
+        if (frameName.indexOf("sawblade_01") >= 0) {
+          const sawMirror = addImageToScene(scene, spriteWorldX, baseY, frameName);
+          if (sawMirror) {
+            this._applyVisualProps(scene, sawMirror, frameName, levelObj, objectDef);
+            sawMirror.setTint(0x000000);
+            sawMirror.rotation = sprite.rotation + Math.PI;
+            sawMirror._isSaw = true;
+            sawMirror._eeWorldX = worldX;
+            sawMirror._eeBaseY = baseY;
+            this._addToSection(sawMirror);
+            this._addVisualSprite(sawMirror);
+            this._sawSprites.push(sawMirror);
+            registerToGroups(sawMirror, worldX, baseY);
+            registerObjectSprite(sawMirror);
+          }
         }
       }
     }
@@ -2257,6 +2264,10 @@ window.LevelObject = class LevelObject {
         const childSprite = addImageToScene(scene, spriteWorldX + childDx, baseY + childDy, childDef.frame);
 
         if (childSprite) {
+          if (_isEditorOnlyFrame) {
+            childSprite.setVisible(false);
+            childSprite.setActive(false);
+          }
           let overrideRot = levelObj.rot || 0;
           let isOverridden = false;
 
@@ -2323,18 +2334,20 @@ window.LevelObject = class LevelObject {
             childSprite._isSaw = true;
             this._sawSprites.push(childSprite);
 
-            const childMirror = addImageToScene(scene, spriteWorldX + childDx, baseY + childDy, childDef.frame);
-            if (childMirror) {
-              this._applyVisualProps(scene, childMirror, childDef.frame, levelObj, childDef);
-              childMirror.setTint(0x000000);
-              childMirror.rotation = childSprite.rotation + Math.PI;
-              childMirror._isSaw = true;
-              childMirror._eeWorldX = childWorldX;
-              childMirror._eeBaseY = childBaseY;
-              this._addToSection(childMirror);
-              this._sawSprites.push(childMirror);
-              registerToGroups(childMirror, childWorldX, childBaseY);
-              registerObjectSprite(childMirror);
+            if (frameName.indexOf("sawblade_01") >= 0) {
+              const childMirror = addImageToScene(scene, spriteWorldX + childDx, baseY + childDy, childDef.frame);
+              if (childMirror) {
+                this._applyVisualProps(scene, childMirror, childDef.frame, levelObj, childDef);
+                childMirror.setTint(0x000000);
+                childMirror.rotation = childSprite.rotation + Math.PI;
+                childMirror._isSaw = true;
+                childMirror._eeWorldX = childWorldX;
+                childMirror._eeBaseY = childBaseY;
+                this._addToSection(childMirror);
+                this._sawSprites.push(childMirror);
+                registerToGroups(childMirror, childWorldX, childBaseY);
+                registerObjectSprite(childMirror);
+              }
             }
           }
         }
